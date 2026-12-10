@@ -160,8 +160,8 @@ window.GD = window.GD || {};
         title: '关于咣当',
         bodyHtml: `<p>${GD.esc(b.about)}</p>
           <div class="actions">
-            <a class="btn btn-soft" data-close href="#/hall">了解AI影像馆</a>
-            <a class="btn btn-soft" data-close href="#/bespoke">了解AI高定影像</a>
+            <a class="btn btn-soft" data-close href="#/hall">了解AI互动影像馆</a>
+            <a class="btn btn-soft" data-close href="#/bespoke">了解AI定制影像馆</a>
           </div>
           <p class="note">${GD.esc(b.aboutNote1)}</p>
           <p class="note">${GD.esc(b.aboutNote2)}</p>`,

@@ -162,6 +162,15 @@ button { cursor: pointer; border: 0; background: none; }
   white-space: nowrap;
   transition: .2s var(--ease);
 }
+@media (max-width: 720px) {
+  .persist-bar {
+    justify-content: flex-start;
+    mask-image: none;
+    -webkit-mask-image: none;
+    gap: 2px;
+  }
+  .persist-chip { padding: 6px 7px; font-size: 11px; }
+}
 .persist-chip:hover, .persist-chip.is-active {
   color: var(--text);
   background: rgba(255,255,255,.08);

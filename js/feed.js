@@ -22,7 +22,7 @@ window.GD = window.GD || {};
           poster="${GD.esc(c.poster)}" data-src="${GD.esc(c.video)}" aria-label="${GD.esc(c.title)}"></video>
         <div class="feed-gradient"></div>
         <div class="feed-meta" data-text="1" style="${state.textOn ? '' : 'opacity:0;pointer-events:none'}">
-          <span class="line-tag ${c.line}">${c.line === 'hall' ? '互动 · AI影像馆' : '高定 · AI高定影像'}</span>
+          <span class="line-tag ${c.line}">${c.line === 'hall' ? 'AI互动影像馆' : 'AI定制影像馆'}</span>
           <h2 class="feed-title">${GD.esc(c.title)}</h2>
           <p class="feed-sub">${GD.esc(c.subtitle)} · 创意案例 · 画面参考</p>
           <div class="feed-actions-row">
@@ -128,10 +128,10 @@ window.GD = window.GD || {};
                   <img src="assets/images/brand/guangdang-logo.png" alt="咣当原品牌Logo" />
                   <h1>咣当</h1>
                 </div>
-                <p class="slogan">属于你的AI片场</p>
+                <p class="slogan">让真实故事成为影像</p>
                 <div class="title-logic">
-                  <p><strong>AI影像馆</strong><span class="nowrap">模板化互动影像</span>：一套主题模板，多种个性组合。</p>
-                  <p><strong>AI高定影像</strong>真实故事的专属精品影片，从照片、档案与口述出发。</p>
+                  <p><strong>AI定制影像馆</strong>把独特故事做成完整成片</p>
+                  <p><strong>AI互动影像馆</strong>让每位参与者生成专属短片</p>
                 </div>
                 <button type="button" class="btn btn-accent" id="enterFeedBtn" style="width:fit-content;min-width:160px">进入影像流</button>
                 <p class="overlay-hint">下滑或点击进入 · 案例为画面参考 / 创意案例</p>

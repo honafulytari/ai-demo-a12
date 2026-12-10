@@ -450,7 +450,7 @@ window.GD = window.GD || {};
   function renderWorks(query) {
     const view = query.view === 'published' || query.product === 'bespoke' && !query.view ? 'published' : 'demo';
     // if product=bespoke without view -> published per original
-    const isPublished = query.view === 'published' || (query.product === 'bespoke' && query.view !== 'demo');
+    const isPublished = query.view === 'published' || (query.product === 'bespoke' && query.view !== 'demo' && query.view !== 'library');
     const hallCases = GD.content.cases.filter((c) => c.line === 'hall');
     return `
       <div class="page">
@@ -460,7 +460,7 @@ window.GD = window.GD || {};
           <p class="lead">${isPublished ? '正式授权样片上架前，可先浏览创意案例与体验设定。' : '四个案例内主题体验、九个主题配置，以及自由试用。'}</p>
         </header>
         <div class="tabs">
-          <a class="tab ${!isPublished ? 'is-on' : ''}" href="#/works">互动 Demo</a>
+          <a class="tab ${!isPublished ? 'is-on' : ''}" href="#/works?view=library">互动 Demo</a>
           <a class="tab ${isPublished ? 'is-on' : ''}" href="#/works?view=published">样片</a>
         </div>
         ${isPublished ? `
@@ -517,7 +517,7 @@ window.GD = window.GD || {};
             <h1>已解锁<span class="no-break">互动影像馆</span></h1>
             <p class="lead">体验已开启，可进入案例主题设定、主题配置与自由试用。</p>
             <div class="actions" style="justify-content:center">
-              <a class="btn btn-accent" href="#/works">进入互动 Demo 库</a>
+              <a class="btn btn-accent" href="#/works?view=library">进入互动 Demo 库</a>
               <a class="btn btn-soft" href="#/experience-center?mode=template">模板体验</a>
               <a class="btn btn-soft" href="#/experience-center?mode=custom">自定义体验</a>
             </div>
@@ -809,8 +809,8 @@ window.GD = window.GD || {};
           <header class="page-hero"><p class="eyebrow">联系我们</p><h1>一起，让想法成形</h1>
           <p class="lead">选择合作方向，整理成一份清楚的需求单（不会自动发送）。</p></header>
           <div class="card-grid cols-2">
-            <a class="card" href="#/cooperate?product=hall&source=chooser"><div class="card-body"><h3>活动互动合作</h3><p>为活动定制 AI影像馆主题互动。</p></div></a>
-            <a class="card" href="#/cooperate?product=bespoke&source=chooser"><div class="card-body"><h3>专属影片定制</h3><p>从真实故事出发，定制 AI高定影像。</p></div></a>
+            <a class="card" href="#/cooperate?product=hall&source=chooser"><div class="card-body"><h3>活动互动合作</h3><p>为活动定制 AI互动影像馆主题互动。</p></div></a>
+            <a class="card" href="#/cooperate?product=bespoke&source=chooser"><div class="card-body"><h3>专属影片定制</h3><p>把独特故事做成完整成片。</p></div></a>
           </div>
         </div>`;
     }
@@ -859,7 +859,7 @@ window.GD = window.GD || {};
           <p class="note">可在“我的需求”中继续；刷新页面后清空。</p>
           <button class="btn btn-primary" data-preview>查看需求单</button>
           ${product==='bespoke' ? `
-          <details class="accordion" style="margin-top:8px"><summary>高定创作如何开展</summary>
+          <details class="accordion" style="margin-top:8px"><summary>定制创作如何开展</summary>
             <div class="acc-body">
               <p><strong>咨询后如何开展</strong></p>
               <ol class="note"><li>需求沟通：了解故事、现有资料、观看对象与用途。</li>
@@ -868,7 +868,7 @@ window.GD = window.GD || {};
               <li>审片与交付：按约定审片，并交付确认的影片版本。</li></ol>
               <p><strong>联系创作团队</strong></p>
               <p class="note">先整理故事、资料与用途，形成需求单后再与团队确认。</p>
-              <a href="#/bespoke">返回高定产品介绍</a>
+              <a href="#/bespoke">返回定制产品介绍</a>
             </div>
           </details>` : ''}
         </div>`;
@@ -888,7 +888,7 @@ window.GD = window.GD || {};
         sync();
         if (!draft.direction) { GD.toast('请选择需求方向'); return; }
         if (!draft.description.trim()) { GD.toast('请简单描述项目的目标和用途。'); return; }
-        const productName = product === 'hall' ? 'AI影像馆' : 'AI高定影像';
+        const productName = product === 'hall' ? 'AI互动影像馆' : 'AI定制影像馆';
         const themeName = (caseMap()[draft.theme] || {}).title || '';
         const summary = [
           '咣当 AI影像 · 合作需求',
@@ -936,7 +936,7 @@ window.GD = window.GD || {};
       if (!favs.length) {
         body.innerHTML = `<div class="empty"><strong>遇到喜欢的案例，先收藏</strong>
           <p>在案例页点“收藏灵感”，下次从这里继续。</p>
-          <div class="actions"><a class="btn btn-soft" href="#/hall">了解AI影像馆</a><a class="btn btn-soft" href="#/bespoke">了解AI高定影像</a></div></div>
+          <div class="actions"><a class="btn btn-soft" href="#/hall">了解AI互动影像馆</a><a class="btn btn-soft" href="#/bespoke">了解AI定制影像馆</a></div></div>
           <p class="note">收藏保存在当前设备，无需登录。</p>`;
         return;
       }
@@ -945,7 +945,7 @@ window.GD = window.GD || {};
         <div class="card-grid">${favs.map(c=>`
           <article class="card"><div class="card-media">${GD.img(c.cover,c.title)}</div>
           <div class="card-body">
-            <p class="meta">${c.line==='hall'?'AI影像馆':'AI高定影像'} · ${GD.esc(c.scene)}</p>
+            <p class="meta">${c.line==='hall'?'AI互动影像馆':'AI定制影像馆'} · ${GD.esc(c.scene)}</p>
             <h3>${GD.esc(c.title)}</h3>
             <div class="actions">
               <a class="btn btn-accent" href="#${c.route}">${c.line==='hall'?'查看案例，体验这个主题':'查看案例，构思你的影片'}</a>
@@ -966,7 +966,7 @@ window.GD = window.GD || {};
         const n = Object.keys(e.options || {}).length;
         const done = e.step === 3;
         return `<article class="card"><div class="card-body">
-          <p class="meta">AI影像馆 · ${GD.esc(c.scene)}</p>
+          <p class="meta">AI互动影像馆 · ${GD.esc(c.scene)}</p>
           <h3>${GD.esc(c.title)}</h3>
           <p class="note">${done ? '设定已就绪 · 可查看或修改' : `已选 ${n}/${total} 项${e.photoUrl?' · 已添加照片':''}`}</p>
           <a class="btn btn-accent" href="#${c.route}?section=experience">${done?'查看我的设定':'继续体验'}</a>
@@ -975,7 +975,7 @@ window.GD = window.GD || {};
       body.innerHTML = `<section class="section"><h2>接着完成你的主角设定</h2>
         <p class="lead">回到对应主题，继续选择内容或添加照片。</p>
         ${items || `<div class="empty"><strong>从一个喜欢的主题开始</strong><p>了解产品，选一个案例，试试以你为主角的影像设定。</p>
-          <a class="btn btn-accent" href="#/hall">了解AI影像馆</a></div>`}
+          <a class="btn btn-accent" href="#/hall">了解AI互动影像馆</a></div>`}
         <div class="panel"><strong>我的作品</strong><p class="note">暂无作品。当前可以体验内容设定，视频生成暂未开放。</p></div>
         <p class="note">体验与照片在本次浏览内保留，刷新页面后清空。照片不会上传。</p>
       </section>`;
@@ -986,7 +986,7 @@ window.GD = window.GD || {};
     body.innerHTML = `<section class="section"><h2>把想法，慢慢整理成需求</h2>
       <p class="lead">继续补充，或复制需求单与团队沟通。</p>
       ${reqs.length ? reqs.map((r)=>{
-        const productName = r.product==='hall'?'AI影像馆': r.product==='bespoke'?'AI高定影像':'影像需求';
+        const productName = r.product==='hall'?'AI互动影像馆': r.product==='bespoke'?'AI定制影像馆':'影像需求';
         const title = r.org || r.direction || '我的影像需求';
         return `<article class="card"><div class="card-body">
           <p class="meta">${productName} · 尚未发送</p>
@@ -1004,7 +1004,7 @@ window.GD = window.GD || {};
   function renderSamples(kind) {
     const isHall = kind === 'hall';
     return `<div class="page"><header class="page-hero"><p class="eyebrow">样片专区</p>
-      <h1>${isHall?'模板样片':'高定样片'}</h1>
+      <h1>${isHall?'模板样片':'定制样片'}</h1>
       <p class="lead">${GD.esc(GD.content.ui.states.publishedEmpty)}</p></header>
       <div class="empty">
         <p>正式样片待上架。</p>
@@ -1059,7 +1059,7 @@ window.GD = window.GD || {};
         </div>
       </details>
       <p class="note">精品样品：待上架（当前无已授权精品样品）。</p>
-      <a class="btn btn-soft" href="#/works">返回体验库</a>
+      <a class="btn btn-soft" href="#/works?view=library">返回体验库</a>
     </div>`;
   }
 
@@ -1092,7 +1092,12 @@ window.GD = window.GD || {};
         const id = path.split('/')[2];
         return { html: renderCase(id, query), after: (root) => bindCasePage(root, id) };
       }
-      if (path === '/works') return { html: renderWorks(query) };
+      if (path === '/works') {
+        const published = query.view === 'published' || (query.product === 'bespoke' && query.view !== 'demo' && query.view !== 'library');
+        // 案例默认全屏竖向无限视频流。互动 Demo 库保留在 ?view=library，样片在 ?view=published。
+        if (query.view === 'library' || published) return { html: renderWorks(query) };
+        return { html: '', isFeed: true };
+      }
       if (path === '/experience-gate') return { html: renderGate(query), after: (root) => bindGate(root, query) };
       if (path === '/experience-center') return { html: renderCenter(query), after: (root) => bindCenter(root, query) };
       if (path.startsWith('/experience/')) {

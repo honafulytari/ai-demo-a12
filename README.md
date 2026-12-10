@@ -20,10 +20,10 @@ python3 -m http.server 8765
 ## 主要路由
 
 - `#/` 首页无限视频流 + 开场叠加层
-- `#/hall` AI影像馆
-- `#/bespoke` AI高定影像
+- `#/hall` AI互动影像馆
+- `#/bespoke` AI定制影像馆
 - `#/category/{brand|event|team|campus|person|family|enterprise|city}` 八个案例
-- `#/works` 立即体验库 / `#/works?view=published` 样片
+- `#/works` 全屏竖向无限案例视频流 / `#/works?view=library` 互动 Demo 库 / `#/works?view=published` 样片
 - `#/experience-gate` 体验码门禁
 - `#/experience-center?mode=template|custom` 通用体验中心（需解锁）
 - `#/experience/{category}/{themeId}` 九主题配置（需解锁）
