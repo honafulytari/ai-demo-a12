@@ -293,8 +293,13 @@ button { cursor: pointer; border: 0; background: none; }
   pointer-events: none;
 }
 .entry-overlay.is-hide { opacity: 0; visibility: hidden; }
-.entry-overlay .overlay-card,
-.entry-overlay .title-seq { pointer-events: auto; }
+.entry-overlay .overlay-card { pointer-events: auto; }
+/* Let vertical swipes reach the feed. The intro panel covers the lower half
+   on phones, and pointer-events:auto there swallowed the swipe, so the
+   infinite stream never moved. Only the enter button stays tappable. */
+.entry-overlay .title-seq { pointer-events: none; }
+.entry-overlay .title-seq a,
+.entry-overlay .title-seq button { pointer-events: auto; }
 .title-seq {
   width: 100%;
   padding: 28px 22px calc(28px + var(--safe-b));
