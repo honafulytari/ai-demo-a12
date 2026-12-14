@@ -36,25 +36,25 @@ window.GD = window.GD || {};
   function renderHall() {
     const p = GD.content.hall;
     return `
-      <div class="page" id="page-hall">
-        <header class="page-hero" id="sec-intro">
+      <div class="page page-product page-hall" id="page-hall">
+        <header class="page-hero mica hero-emphasis">
           <p class="eyebrow">产品</p>
           <h1>${GD.esc(p.title)}</h1>
-          <p class="lead">${GD.esc(p.subtitle)}</p>
+          <p class="lead emphasis">${GD.esc(p.subtitle)}</p>
         </header>
-        <nav class="toc" aria-label="页内目录">
+        <nav class="toc mica" aria-label="页内目录">
           <a href="#sec-intro">产品介绍</a><a href="#sec-hl">核心亮点</a>
           <a href="#sec-scenes">场景启发</a><a href="#sec-flow">合作流程</a>
         </nav>
-        <div class="hero-media">${GD.img(p.hero, p.heroAlt)}</div>
+        <div class="hero-media media-emphasis">${GD.img(p.hero, p.heroAlt)}</div>
         <section class="section prose" id="sec-intro-body">
-          ${p.intro.map((t) => `<p>${GD.esc(t)}</p>`).join('')}
+          ${p.intro.map((t, i) => `<p class="${i === 0 ? 'prose-lead' : ''}">${GD.esc(t)}</p>`).join('')}
         </section>
         <section class="section" id="sec-hl">
           <h2>核心亮点</h2>
           <p class="lead">${GD.esc(p.highlightLead)}</p>
           <div class="card-grid cols-2">
-            ${p.highlights.map((h) => `<article class="card"><div class="card-body"><h3>${GD.esc(h.t)}</h3><p>${GD.esc(h.d)}</p></div></article>`).join('')}
+            ${p.highlights.map((h) => `<article class="card mica"><div class="card-body"><h3>${GD.esc(h.t)}</h3><p>${GD.esc(h.d)}</p></div></article>`).join('')}
           </div>
         </section>
         <section class="section" id="sec-scenes">
@@ -62,189 +62,237 @@ window.GD = window.GD || {};
           <p class="lead">${GD.esc(p.sceneLead)}</p>
           <div class="card-grid cols-2">
             ${p.scenes.map((s) => `
-              <a class="card" href="#/category/${s.id}">
-                <div class="card-media">${GD.img(s.img, s.title)}</div>
+              <a class="card scene-card mica" href="#/category/${s.id}">
+                <div class="card-media media-emphasis">
+                  ${s.video ? `<video class="scene-video" muted loop playsinline autoplay preload="metadata" poster="${GD.esc(s.poster || s.img)}" src="${GD.esc(s.video)}" data-src="${GD.esc(s.video)}" aria-label="${GD.esc(s.title)}"></video>` : GD.img(s.img, s.title)}
+                </div>
                 <div class="card-body">
                   <h3>${GD.esc(s.title)}</h3>
-                  <p>${GD.esc(s.pos)}</p>
-                  <p class="meta">应用场景：${GD.esc(s.apps)}</p>
-                  <p class="meta">适合客户：${GD.esc(s.clients)}</p>
-                  <span class="btn btn-soft" style="width:fit-content;margin-top:6px">${GD.esc(s.cta)}</span>
+                  <p class="scene-pos">${GD.esc(s.pos)}</p>
+                  <div class="scene-meta-block">
+                    <p class="scene-apps"><span class="scene-label">应用场景</span><span class="scene-value">${GD.esc(s.apps)}</span></p>
+                    <p class="scene-clients"><span class="scene-label">适合客户</span><span class="scene-value">${GD.esc(s.clients)}</span></p>
+                  </div>
+                  ${s.caseTitle ? `<p class="scene-case-caption">${GD.esc(s.caseTitle)}</p>` : ''}
+                  <span class="btn btn-soft scene-cta">${GD.esc(s.cta || '查看场景案例')}</span>
                 </div>
               </a>`).join('')}
           </div>
-          <p class="note">${GD.esc(p.sceneFoot)}</p>
+          <p class="note note-readable">${GD.esc(p.sceneFoot)}</p>
         </section>
         <section class="section" id="sec-flow">
           <h2>合作流程</h2>
           <div class="flow-list">
-            ${p.flow.map((f) => `<div class="flow-item"><div><strong>${GD.esc(f.t)}</strong><p class="note">${GD.esc(f.d)}</p></div></div>`).join('')}
+            ${p.flow.map((f) => `<div class="flow-item mica"><div><strong>${GD.esc(f.t)}</strong><p class="note note-readable">${GD.esc(f.d)}</p></div></div>`).join('')}
           </div>
         </section>
-        <section class="section">
-          <div class="pricing-box">
-            <span class="badge">${GD.esc(p.pricingLogic.status)}</span>
-            <strong>报价逻辑（结构示意，非成交价）</strong>
-            <p class="note">${GD.esc(p.pricingLogic.base)}</p>
-            <p class="note">${GD.esc(p.pricingLogic.unit)}</p>
-            <p class="note">${GD.esc(p.pricingLogic.addon)}</p>
-            <p class="note">${GD.esc(p.pricingLogic.note)}</p>
-          </div>
-        </section>
-        <section class="section panel">
+        <section class="section panel mica contact-cta">
           <h2>${GD.esc(p.closing.title)}</h2>
-          ${p.closing.lines.map((l) => `<p class="lead">${GD.esc(l)}</p>`).join('')}
+          ${p.closing.lines.map((l, i) => `<p class="${i === 0 ? 'lead emphasis' : 'lead'}">${GD.esc(l)}</p>`).join('')}
           <div class="actions">
-            <a class="btn btn-primary" href="#/cooperate?product=hall&source=product">${GD.esc(p.closing.cta)}</a>
-            <a class="btn btn-soft" href="#/experience-gate">进入互动体验</a>
+            <a class="btn btn-primary" href="#/cooperate?product=hall&source=product">联系我们</a>
+            <a class="btn btn-soft" href="#/experience">进入互动体验</a>
           </div>
-          <p class="note">${GD.esc(p.closing.note)}</p>
+          <p class="note note-readable">${GD.esc(p.closing.note)}</p>
         </section>
       </div>`;
   }
 
+
   function renderBespoke() {
     const p = GD.content.bespoke;
     return `
-      <div class="page" id="page-bespoke">
-        <header class="page-hero">
+      <div class="page page-product page-bespoke" id="page-bespoke">
+        <header class="page-hero mica hero-emphasis">
           <p class="eyebrow">产品</p>
           <h1>${GD.esc(p.title)}</h1>
-          <p class="lead">${GD.esc(p.subtitle)}</p>
+          <p class="lead emphasis">${GD.esc(p.subtitle)}</p>
         </header>
-        <nav class="toc" aria-label="页内目录">
+        <nav class="toc mica" aria-label="页内目录">
           <a href="#b-intro">产品介绍</a><a href="#b-hl">核心亮点</a>
           <a href="#b-scenes">场景启发</a><a href="#b-flow">合作流程</a>
         </nav>
         <div class="card-grid cols-2" id="b-intro">
-          ${p.heroImgs.map((h) => `<div class="hero-media">${GD.img(h.src, h.alt)}<p class="meta" style="padding:8px 0">${GD.esc(h.alt)}</p></div>`).join('')}
+          ${p.heroImgs.map((h) => `<div class="hero-media media-emphasis">${GD.img(h.src, h.alt)}<p class="meta" style="padding:8px 0">${GD.esc(h.alt)}</p></div>`).join('')}
         </div>
-        <section class="section prose">${p.intro.map((t) => `<p>${GD.esc(t)}</p>`).join('')}</section>
+        <section class="section prose">${p.intro.map((t, i) => `<p class="${i === 0 ? 'prose-lead' : ''}">${GD.esc(t)}</p>`).join('')}</section>
         <section class="section" id="b-hl">
           <h2>核心亮点</h2>
           <p class="lead">${GD.esc(p.highlightLead)}</p>
-          <div class="card-grid">${p.highlights.map((h) => `<article class="card"><div class="card-body"><h3>${GD.esc(h.t)}</h3><p>${GD.esc(h.d)}</p></div></article>`).join('')}</div>
+          <div class="card-grid">${p.highlights.map((h) => `<article class="card mica"><div class="card-body"><h3>${GD.esc(h.t)}</h3><p>${GD.esc(h.d)}</p></div></article>`).join('')}</div>
         </section>
         <section class="section" id="b-scenes">
           <h2>场景启发</h2>
           <p class="lead">${GD.esc(p.sceneLead)}</p>
           <div class="card-grid cols-2">
-            ${p.scenes.map((s) => `
-              <a class="card" href="#/category/${s.id}">
+            ${p.scenes.map((s, i) => `
+              <article class="card scene-card mica scene-card-static bespoke-scene tone-${i % 4}">
                 <div class="card-body">
+                  <p class="scene-idx">0${i + 1}</p>
                   <h3>${GD.esc(s.title)}</h3>
-                  <p>${GD.esc(s.pos)}</p>
+                  <p class="scene-pos">${GD.esc(s.pos)}</p>
                   <div class="pill-row">${s.dirs.map((d) => `<span class="pill">${GD.esc(d)}</span>`).join('')}</div>
-                  <span class="btn btn-soft" style="width:fit-content;margin-top:8px">${GD.esc(s.cta)}</span>
                 </div>
-              </a>`).join('')}
+              </article>`).join('')}
           </div>
-          <p class="note">${GD.esc(p.sceneFoot)}</p>
+          <p class="note note-readable">${GD.esc(p.sceneFoot)}</p>
         </section>
         <section class="section" id="b-flow">
           <h2>合作流程</h2>
           <p class="lead">${GD.esc(p.flowLead)}</p>
-          <div class="flow-list">${p.flow.map((f) => `<div class="flow-item"><div><strong>${GD.esc(f.t)}</strong><p class="note">${GD.esc(f.d)}</p></div></div>`).join('')}</div>
+          <div class="flow-list">${p.flow.map((f) => `<div class="flow-item mica"><div><strong>${GD.esc(f.t)}</strong><p class="note note-readable">${GD.esc(f.d)}</p></div></div>`).join('')}</div>
         </section>
-        <section class="section">
-          <div class="pricing-box">
-            <span class="badge">${GD.esc(p.pricingLogic.status)}</span>
-            <strong>报价逻辑（结构示意）</strong>
-            <p class="note">${GD.esc(p.pricingLogic.unit)}</p>
-            <p class="note">${GD.esc(p.pricingLogic.note)}</p>
-          </div>
-        </section>
-        <section class="section panel">
+        <section class="section panel mica contact-cta">
           <h2>${GD.esc(p.closing.title)}</h2>
-          ${p.closing.lines.map((l) => `<p class="lead">${GD.esc(l)}</p>`).join('')}
-          <a class="btn btn-primary" href="#/cooperate?product=bespoke&source=product">${GD.esc(p.closing.cta)}</a>
-          <p class="note">${GD.esc(p.closing.note)}</p>
+          ${p.closing.lines.map((l, i) => `<p class="${i === 0 ? 'lead emphasis' : 'lead'}">${GD.esc(l)}</p>`).join('')}
+          <a class="btn btn-primary" href="#/cooperate?product=bespoke&source=product">联系我们</a>
+          <p class="note note-readable">${GD.esc(p.closing.note)}</p>
         </section>
       </div>`;
   }
+
 
   function renderCase(id, query) {
     const c = caseMap()[id];
     if (!c) return render404();
     const fav = GD.store.isFavorite(c.id);
     const isHall = c.line === 'hall';
+    const scene = isHall ? (GD.content.hall.scenes || []).find((s) => s.id === c.id) : null;
+
+    const configChain = isHall && c.options ? `
+      <section class="section">
+        <h2>互动配置</h2>
+        <div class="config-chain cols-${c.options.length}" aria-label="互动配置维度">
+          ${c.options.map((opt, i) => `
+            <div class="config-box mica">
+              <span class="config-idx">${String(i + 1).padStart(2, '0')}</span>
+              <strong>${GD.esc(opt.key)}</strong>
+              <p class="note note-readable">${opt.type === 'year' ? '自主输入' : opt.type === 'text' ? '自主输入或选择' : opt.type === 'linked' ? '随上一项联动' : '预设选项'}</p>
+              <div class="pill-row">
+                ${(opt.choices || []).slice(0, 6).map((ch) => `<span class="pill">${GD.esc(ch)}</span>`).join('')}
+                ${opt.map ? [...new Set(Object.values(opt.map).flat())].slice(0, 6).map((ch) => `<span class="pill">${GD.esc(ch)}</span>`).join('') : ''}
+              </div>
+            </div>
+            ${i < c.options.length - 1 ? '<div class="config-link" aria-hidden="true"></div>' : ''}
+          `).join('')}
+        </div>
+      </section>` : '';
+
+    const sceneBlock = scene ? `
+        <section class="section panel mica scene-on-case">
+          <p class="eyebrow">场景启发</p>
+          <h2>${GD.esc(scene.title)}</h2>
+          <p class="lead">${GD.esc(scene.pos)}</p>
+          <div class="scene-meta-block">
+            <p class="scene-apps"><span class="scene-label">应用场景</span><span class="scene-value">${GD.esc(scene.apps)}</span></p>
+            <p class="scene-clients"><span class="scene-label">适合客户</span><span class="scene-value">${GD.esc(scene.clients)}</span></p>
+          </div>
+        </section>` : '';
+
+    const bespokeBody = !isHall ? `
+        <section class="section mica panel">
+          <h2>客户需求</h2>
+          <p class="lead">${GD.esc(c.need)}</p>
+        </section>
+        <section class="section">
+          <h2>影片说明</h2>
+          <p class="prose">${GD.esc(c.intro)}</p>
+          ${c.materials ? `<p class="note note-readable">创作资料：${GD.esc(c.materials)}</p>` : ''}
+        </section>
+        <section class="section">
+          <h2>过程参考</h2>
+          <div class="shot-grid">
+            ${c.shots.map((s, i) => `
+              <article class="shot mica">
+                ${GD.img(s.img, s.title)}
+                <div class="pad">
+                  <strong>${i + 1}. ${GD.esc(s.title)}</strong>
+                  <p class="note note-readable">${GD.esc(s.desc)}</p>
+                  ${s.note ? `<p class="meta">${GD.esc(s.note)}</p>` : ''}
+                </div>
+              </article>`).join('')}
+          </div>
+        </section>
+        <section class="section panel mica">
+          <h2>${GD.esc(c.result.title)}</h2>
+          ${c.result.brand ? `<p class="lead">${GD.esc(c.result.brand)}</p>` : ''}
+        </section>
+        <section class="section panel mica contact-cta">
+          <h2>把你的故事，交给创作团队。</h2>
+          <p class="note note-readable">先说说用途与现有资料，制作范围与周期按需求确认。</p>
+          <a class="btn btn-primary" href="#/cooperate?product=bespoke&source=experience&direction=${encodeURIComponent(c.scene)}">联系我们</a>
+        </section>` : '';
+
+    const hallBody = isHall ? `
+        ${sceneBlock}
+        <section class="section">
+          <h2>客户需求</h2>
+          <p class="lead">${GD.esc(c.need)}</p>
+          <p class="prose">${GD.esc(c.intro)}</p>
+        </section>
+        ${configChain}
+        <section class="section">
+          <div class="shot-grid">
+            ${c.shots.map((s, i) => `
+              <article class="shot mica">
+                ${GD.img(s.img, s.title)}
+                <div class="pad">
+                  <strong>${i + 1}. ${GD.esc(s.title)}</strong>
+                  <p class="note note-readable">${GD.esc(s.desc)}</p>
+                  ${s.note ? `<p class="meta">${GD.esc(s.note)}</p>` : ''}
+                </div>
+              </article>`).join('')}
+          </div>
+        </section>
+        <section class="section panel mica">
+          <h2>${GD.esc(c.result.title)}</h2>
+          ${c.result.brand ? `<p class="lead">${GD.esc(c.result.brand)}</p>` : ''}
+          ${c.result.prep ? `<p class="note note-readable">素材准备：${GD.esc(c.result.prep)}</p>` : ''}
+        </section>
+        <section class="section" id="experience">
+          <h2>现在，换你成为主角。</h2>
+          <p class="lead">一张照片，选出你的版本。</p>
+          <div id="caseExpRoot"></div>
+          <p class="meta" style="margin-top:8px">想把这个主题带到你的活动？ <a href="#/cooperate?product=hall&source=experience&theme=${c.id}">联系我们</a></p>
+        </section>` : '';
+
     return `
       <div class="page" data-case="${GD.esc(c.id)}">
-        <div class="case-hero">
+        <div class="case-hero media-emphasis">
           <img src="${GD.esc(c.poster)}" alt="${GD.esc(c.title)} · 画面参考" decoding="async" />
         </div>
         <p class="meta">${GD.esc(GD.content.ui.states.caseTag)}</p>
         <header class="page-hero">
           <p class="eyebrow">${GD.esc(c.path)}</p>
           <h1>${GD.esc(c.title)}</h1>
-          <p class="lead">${GD.esc(c.subtitle)}</p>
         </header>
         <div class="actions">
           ${isHall ? `<button type="button" class="btn btn-accent" data-action="start-exp">体验这个主题</button>
-            <a class="btn btn-soft" href="#/cooperate?product=hall&source=application&direction=${encodeURIComponent(c.scene)}&theme=${c.id}">整理同类活动需求</a>` :
-            `<a class="btn btn-accent" href="#/cooperate?product=bespoke&source=application&direction=${encodeURIComponent(c.scene)}">整理定制需求</a>`}
-          <button type="button" class="btn btn-ghost" data-action="fav">${fav ? '已收藏灵感' : '收藏灵感'}</button>
-          <a class="btn btn-soft" href="#/mine?tab=saved">我的收藏</a>
+            <a class="btn btn-soft" href="#/cooperate?product=hall&source=application&direction=${encodeURIComponent(c.scene)}&theme=${c.id}">联系我们</a>` :
+            `<a class="btn btn-accent" href="#/cooperate?product=bespoke&source=application&direction=${encodeURIComponent(c.scene)}">联系我们</a>`}
+          <button type="button" class="btn btn-ghost" data-action="fav">${fav ? '已私藏' : '私藏'}</button>
+          <a class="btn btn-soft" href="#/mine?tab=saved">我的私藏</a>
         </div>
-        <section class="section">
-          <h2>${isHall ? '活动需求' : (c.caseUseTitle || '案例用途')}</h2>
-          <p class="lead">${GD.esc(c.need)}</p>
-          <p class="prose">${GD.esc(c.intro)}</p>
-          ${c.materials ? `<p class="note">创作资料：${GD.esc(c.materials)}</p>` : ''}
-        </section>
-        <section class="section">
-          <h2>${isHall ? '你的短片，这样展开。' : '让故事，一段段被看见。'}</h2>
-          <p class="note">${isHall ? '以下为画面方向示意，实际效果按项目确认。' : '画面为叙事参考，不作为人物经历或历史档案的证明。'}</p>
-          <div class="shot-grid">
-            ${c.shots.map((s, i) => `
-              <article class="shot">
-                ${GD.img(s.img, s.title)}
-                <div class="pad">
-                  <strong>${i + 1}. ${GD.esc(s.title)}</strong>
-                  <p class="note">${GD.esc(s.desc)}</p>
-                  ${s.note ? `<p class="meta">${GD.esc(s.note)}</p>` : ''}
-                  <p class="meta">${GD.esc(GD.content.ui.states.staticFrame)}</p>
-                </div>
-              </article>`).join('')}
-          </div>
-        </section>
-        <section class="section panel">
-          <h2>${GD.esc(c.result.title)}</h2>
-          ${c.result.brand ? `<p class="lead">${GD.esc(c.result.brand)}</p>` : ''}
-          ${c.result.prep ? `<p class="note">素材准备：${GD.esc(c.result.prep)}</p>` : ''}
-          <p class="note">${isHall ? '画面用于说明创意，实际影片效果以项目确认为准。' : '由团队沟通需求、确认方案与报价，再完成制作、审片和交付。'}</p>
-        </section>
-        ${isHall ? `
-        <section class="section" id="experience">
-          <h2>现在，换你成为主角。</h2>
-          <p class="lead">一张照片，选出你的版本。</p>
-          <p class="note">看完画面参考，在下方体验区选择内容并添加照片。实际开始互动流程需统一体验码。</p>
-          <div id="caseExpRoot"></div>
-          <p class="meta" style="margin-top:8px">想把这个主题带到你的活动？ <a href="#/cooperate?product=hall&source=experience&theme=${c.id}">整理同类活动需求</a></p>
-        </section>` : `
-        <section class="section panel">
-          <h2>把你的故事，交给创作团队。</h2>
-          <p class="note">先说说用途与现有资料，制作范围、周期和报价按需求确认。</p>
-          <a class="btn btn-primary" href="#/cooperate?product=bespoke&source=experience&direction=${encodeURIComponent(c.scene)}">整理定制需求</a>
-        </section>`}
+        ${isHall ? hallBody : bespokeBody}
       </div>`;
   }
+
 
   function bindCasePage(root, id) {
     const c = caseMap()[id];
     if (!c) return;
     root.querySelector('[data-action="fav"]')?.addEventListener('click', (e) => {
       const r = GD.store.toggleFavorite(id);
-      e.currentTarget.textContent = r.added ? '已收藏灵感' : '收藏灵感';
-      GD.toast(r.added ? (r.persisted ? '已收藏，可在我的中查看' : '已收藏，本次浏览中可在我的中查看') : '已取消收藏');
+      e.currentTarget.textContent = r.added ? '已私藏' : '私藏';
+      GD.toast(r.added ? (r.persisted ? GD.content.ui.states.savedOk : '已私藏，本次浏览中可在我的中查看') : GD.content.ui.states.unsavedOk);
     });
     if (c.line === 'hall') {
       const mountExp = () => {
         if (!GD.store.isUnlocked()) {
           GD.qs('#caseExpRoot', root).innerHTML = `
-            <div class="panel">
-              <p>互动体验需输入统一体验码后使用（演示码见体验页）。</p>
-              <a class="btn btn-accent" href="#/experience-gate?next=${encodeURIComponent('/category/' + id + '?section=experience')}">前往解锁体验</a>
+            <div class="panel mica">
+              <p>${GD.esc(GD.content.ui.states.experienceLocked)}</p>
+              <a class="btn btn-accent" href="#/experience-gate?next=${encodeURIComponent('/category/' + id + '?section=experience')}">输入体验码，开始体验</a>
             </div>`;
           return;
         }
@@ -468,7 +516,7 @@ window.GD = window.GD || {};
             <strong>${GD.esc(GD.content.ui.states.publishedEmpty)}</strong>
             <p>当前 publishedWorks 与 cases 公开样片为空。</p>
             <div class="actions">
-              <a class="btn btn-accent" href="#/experience-gate">解锁互动体验</a>
+              <a class="btn btn-accent" href="#/experience">进入互动体验</a>
               <a class="btn btn-soft" href="#/cooperate">整理合作需求</a>
             </div>
           </div>` : `
@@ -478,7 +526,7 @@ window.GD = window.GD || {};
               ${hallCases.map((c) => `
                 <a class="card" href="#${c.route}">
                   <div class="card-media">${GD.img(c.cover, c.title)}</div>
-                  <div class="card-body"><h3>${GD.esc(c.title)}</h3><p>${GD.esc(c.subtitle)}</p>
+                  <div class="card-body"><h3>${GD.esc(c.title)}</h3>
                   <p class="meta">创意案例 · 画面参考</p></div>
                 </a>`).join('')}
             </div>
@@ -561,7 +609,7 @@ window.GD = window.GD || {};
         GD.store.unlock();
         GD.toast('体验已解锁');
         if (query.next) location.hash = '#' + query.next;
-        else GD.router.go('/experience-gate', query);
+        else GD.router.go('/experience', {});
         // force re-render
         GD.app.refresh();
       } else {
@@ -912,15 +960,30 @@ window.GD = window.GD || {};
 
   function renderMine(query) {
     const tab = query.tab || 'saved';
+    const auth = GD.store.getAuth();
     return `
       <div class="page">
-        <header class="page-hero">
+        <header class="page-hero mica">
           <p class="eyebrow">你的影像空间</p>
           <h1>我的</h1>
-          <p class="lead">收藏灵感，继续创作。</p>
+          <p class="lead">私藏灵感，继续创作。</p>
         </header>
+        <div class="panel mica" id="mineAuth">
+          ${auth ? `
+            <p>已登录：<strong>${GD.esc(auth.masked)}</strong></p>
+            <button type="button" class="btn btn-soft" data-logout>退出登录</button>
+          ` : `
+            <p>请输入手机号登录</p>
+            <div class="field">
+              <label for="minePhone">手机号</label>
+              <input id="minePhone" inputmode="numeric" autocomplete="tel" placeholder="11位手机号" />
+            </div>
+            <p class="warn" id="mineLoginErr" hidden></p>
+            <button type="button" class="btn btn-accent" data-login>登录</button>
+          `}
+        </div>
         <div class="tabs">
-          <a class="tab ${tab==='saved'?'is-on':''}" href="#/mine?tab=saved">灵感收藏</a>
+          <a class="tab ${tab==='saved'?'is-on':''}" href="#/mine?tab=saved">我的私藏</a>
           <a class="tab ${tab==='experience'?'is-on':''}" href="#/mine?tab=experience">我的体验</a>
           <a class="tab ${tab==='requests'?'is-on':''}" href="#/mine?tab=requests">我的需求</a>
         </div>
@@ -928,33 +991,51 @@ window.GD = window.GD || {};
       </div>`;
   }
 
+
   function bindMine(root, query) {
     const tab = query.tab || 'saved';
+    root.querySelector('[data-login]')?.addEventListener('click', () => {
+      const phone = root.querySelector('#minePhone')?.value || '';
+      const r = GD.store.loginDemo(phone);
+      const err = root.querySelector('#mineLoginErr');
+      if (!r.ok) {
+        if (err) { err.hidden = false; err.textContent = r.msg; }
+        return;
+      }
+      GD.toast('已登录');
+      GD.app.refresh();
+    });
+    root.querySelector('[data-logout]')?.addEventListener('click', () => {
+      GD.store.logoutDemo();
+      GD.toast('已退出');
+      GD.app.refresh();
+    });
+
     const body = GD.qs('#mineBody', root);
     if (tab === 'saved') {
       const favs = GD.store.getFavorites().map((id) => caseMap()[id]).filter(Boolean);
       if (!favs.length) {
-        body.innerHTML = `<div class="empty"><strong>遇到喜欢的案例，先收藏</strong>
-          <p>在案例页点“收藏灵感”，下次从这里继续。</p>
+        body.innerHTML = `<div class="empty"><strong>遇到喜欢的案例，先私藏</strong>
+          <p>在视频流或案例页点“私藏”，下次从这里继续。</p>
           <div class="actions"><a class="btn btn-soft" href="#/hall">了解AI互动影像馆</a><a class="btn btn-soft" href="#/bespoke">了解AI定制影像馆</a></div></div>
-          <p class="note">收藏保存在当前设备，无需登录。</p>`;
+          <p class="note note-readable">私藏保存在当前设备。</p>`;
         return;
       }
       body.innerHTML = `<section class="section"><h2>留住喜欢的灵感</h2>
-        <p class="lead">从收藏的案例，继续体验或发起定制。</p>
+        <p class="lead">从私藏的案例，继续体验或发起定制。</p>
         <div class="card-grid">${favs.map(c=>`
-          <article class="card"><div class="card-media">${GD.img(c.cover,c.title)}</div>
+          <article class="card mica"><div class="card-media">${GD.img(c.cover,c.title)}</div>
           <div class="card-body">
             <p class="meta">${c.line==='hall'?'AI互动影像馆':'AI定制影像馆'} · ${GD.esc(c.scene)}</p>
             <h3>${GD.esc(c.title)}</h3>
             <div class="actions">
-              <a class="btn btn-accent" href="#${c.route}">${c.line==='hall'?'查看案例，体验这个主题':'查看案例，构思你的影片'}</a>
-              <button class="btn btn-soft" data-unfav="${c.id}">取消收藏</button>
+              <a class="btn btn-accent" href="#${c.route}">${c.line==='hall'?'查看案例，体验这个主题':'查看案例'}</a>
+              <button class="btn btn-soft" data-unfav="${c.id}">取消私藏</button>
             </div>
           </div></article>`).join('')}</div>
-        <p class="note">收藏保存在当前设备，无需登录。</p></section>`;
+        <p class="note note-readable">私藏保存在当前设备。</p></section>`;
       body.querySelectorAll('[data-unfav]').forEach((b)=>b.addEventListener('click',()=>{
-        GD.store.toggleFavorite(b.dataset.unfav); GD.toast('已取消收藏'); GD.app.refresh();
+        GD.store.toggleFavorite(b.dataset.unfav); GD.toast(GD.content.ui.states.unsavedOk); GD.app.refresh();
       }));
       return;
     }
@@ -965,7 +1046,7 @@ window.GD = window.GD || {};
         const total = c.options?.length || 0;
         const n = Object.keys(e.options || {}).length;
         const done = e.step === 3;
-        return `<article class="card"><div class="card-body">
+        return `<article class="card mica"><div class="card-body">
           <p class="meta">AI互动影像馆 · ${GD.esc(c.scene)}</p>
           <h3>${GD.esc(c.title)}</h3>
           <p class="note">${done ? '设定已就绪 · 可查看或修改' : `已选 ${n}/${total} 项${e.photoUrl?' · 已添加照片':''}`}</p>
@@ -975,20 +1056,19 @@ window.GD = window.GD || {};
       body.innerHTML = `<section class="section"><h2>接着完成你的主角设定</h2>
         <p class="lead">回到对应主题，继续选择内容或添加照片。</p>
         ${items || `<div class="empty"><strong>从一个喜欢的主题开始</strong><p>了解产品，选一个案例，试试以你为主角的影像设定。</p>
-          <a class="btn btn-accent" href="#/hall">了解AI互动影像馆</a></div>`}
-        <div class="panel"><strong>我的作品</strong><p class="note">暂无作品。当前可以体验内容设定，视频生成暂未开放。</p></div>
-        <p class="note">体验与照片在本次浏览内保留，刷新页面后清空。照片不会上传。</p>
+          <a class="btn btn-accent" href="#/experience">进入互动体验</a></div>`}
+        <div class="panel mica"><strong>我的作品</strong><p class="note note-readable">暂无作品。当前可以体验内容设定，视频生成暂未开放。</p></div>
+        <p class="note note-readable">体验与照片在本次浏览内保留，刷新页面后清空。照片不会上传。</p>
       </section>`;
       return;
     }
-    // requests
     const reqs = GD.store.listRequests();
     body.innerHTML = `<section class="section"><h2>把想法，慢慢整理成需求</h2>
       <p class="lead">继续补充，或复制需求单与团队沟通。</p>
       ${reqs.length ? reqs.map((r)=>{
         const productName = r.product==='hall'?'AI互动影像馆': r.product==='bespoke'?'AI定制影像馆':'影像需求';
         const title = r.org || r.direction || '我的影像需求';
-        return `<article class="card"><div class="card-body">
+        return `<article class="card mica"><div class="card-body">
           <p class="meta">${productName} · 尚未发送</p>
           <h3>${GD.esc(title)}</h3>
           <p class="note">${GD.esc(r.description || '继续补充你的想法')}</p>
@@ -997,9 +1077,10 @@ window.GD = window.GD || {};
       }).join('') : `<div class="empty"><strong>有想法，随时记下来</strong><p>可以先写用途和期待，之后再补充细节。</p>
         <div class="actions"><a class="btn btn-soft" href="#/cooperate?product=hall">填写活动需求</a>
         <a class="btn btn-soft" href="#/cooperate?product=bespoke">填写影片需求</a></div></div>`}
-      <p class="note">需求在本次浏览内保留，刷新页面后清空。不会自动发送。</p>
+      <p class="note note-readable">需求在本次浏览内保留，刷新页面后清空。不会自动发送。</p>
     </section>`;
   }
+
 
   function renderSamples(kind) {
     const isHall = kind === 'hall';
@@ -1009,7 +1090,7 @@ window.GD = window.GD || {};
       <div class="empty">
         <p>正式样片待上架。</p>
         <div class="actions">
-          ${isHall?`<a class="btn btn-accent" href="#/experience-gate">进入体验中心</a><a class="btn btn-soft" href="#/cooperate?product=hall">整理需求</a>`:
+          ${isHall?`<a class="btn btn-accent" href="#/experience">进入互动体验</a><a class="btn btn-soft" href="#/cooperate?product=hall">整理需求</a>`:
             `<a class="btn btn-accent" href="#/bespoke">查看方案</a><a class="btn btn-soft" href="#/cooperate?product=bespoke">咨询定制</a>`}
         </div>
       </div></div>`;
@@ -1082,11 +1163,70 @@ window.GD = window.GD || {};
     </div>`;
   }
 
+  function bindSceneVideos(root) {
+    GD.qsa('video.scene-video[data-src]', root).forEach((v) => {
+      if (!v.getAttribute('src')) v.src = v.dataset.src;
+      const play = () => { v.muted = true; v.play()?.catch?.(() => {}); };
+      v.addEventListener('mouseenter', play);
+      v.addEventListener('touchstart', play, { passive: true });
+      if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach((en) => {
+            if (en.isIntersecting) play();
+            else v.pause();
+          });
+        }, { threshold: 0.4 });
+        io.observe(v);
+      }
+    });
+  }
+
+  function renderExperienceList() {
+    const hallCases = GD.content.cases.filter((c) => c.line === 'hall' && c.hasExperience);
+    const unlocked = GD.store.isUnlocked();
+    return `
+      <div class="page" id="page-experience">
+        <header class="page-hero mica hero-emphasis">
+          <p class="eyebrow">互动体验</p>
+          <h1>AI互动影像馆 · 现成案例</h1>
+          <p class="lead emphasis">${GD.esc(GD.content.ui.states.experienceListLead)}</p>
+        </header>
+        <section class="section">
+          <div class="card-grid cols-2">
+            ${hallCases.map((c) => `
+              <article class="card mica">
+                <div class="card-media media-emphasis">${GD.img(c.cover || c.poster, c.title)}</div>
+                <div class="card-body">
+                  <p class="meta">${GD.esc(c.scene)}</p>
+                  <h3>${GD.esc(c.title)}</h3>
+                  <p class="note">${GD.esc(GD.content.ui.states.caseTag)}</p>
+                  <div class="actions">
+                    <a class="btn btn-soft" href="#${c.route}">查看案例</a>
+                    <a class="btn btn-accent" href="#${unlocked ? c.route + '?section=experience' : '/experience-gate?next=' + encodeURIComponent(c.route + '?section=experience')}">进入体验</a>
+                  </div>
+                </div>
+              </article>`).join('')}
+          </div>
+        </section>
+        ${unlocked ? `
+        <section class="section panel mica">
+          <h2>体验已解锁</h2>
+          <p class="lead">可进入互动 Demo 库与自由试用。</p>
+          <div class="actions">
+            <a class="btn btn-soft" href="#/works?view=library">互动 Demo 库</a>
+            <a class="btn btn-soft" href="#/experience-center?mode=template">模板体验</a>
+            <a class="btn btn-soft" href="#/experience-center?mode=custom">自定义体验</a>
+          </div>
+        </section>` : ''}
+      </div>`;
+  }
+
+
   GD.pages = {
     render(path, query) {
       if (path === '/') return { html: '', isFeed: true };
       if (path === '/products') return { html: renderProductsHome() };
-      if (path === '/hall') return { html: renderHall() };
+      if (path === '/hall') return { html: renderHall(), after: (root) => bindSceneVideos(root) };
       if (path === '/bespoke') return { html: renderBespoke() };
       if (path.startsWith('/category/')) {
         const id = path.split('/')[2];
@@ -1098,6 +1238,7 @@ window.GD = window.GD || {};
         if (query.view === 'library' || published) return { html: renderWorks(query) };
         return { html: '', isFeed: true };
       }
+      if (path === '/experience') return { html: renderExperienceList() };
       if (path === '/experience-gate') return { html: renderGate(query), after: (root) => bindGate(root, query) };
       if (path === '/experience-center') return { html: renderCenter(query), after: (root) => bindCenter(root, query) };
       if (path.startsWith('/experience/')) {

@@ -26,7 +26,7 @@ window.GD = window.GD || {};
         (it.id === 'hall' && activePath === '/hall') ||
         (it.id === 'bespoke' && activePath === '/bespoke') ||
         (it.id === 'cases' && activePath.startsWith('/works')) ||
-        (it.id === 'experience' && (activePath.startsWith('/experience') || activePath === '/experience-gate')) ||
+        (it.id === 'experience' && (activePath === '/experience' || activePath.startsWith('/experience/') || activePath === '/experience-gate' || activePath === '/experience-center')) ||
         (it.id === 'quote' && activePath.startsWith('/cooperate'));
       return `<a class="persist-chip kind-${GD.esc(it.kind)} ${active ? 'is-active' : ''}" href="${GD.esc(it.hash)}">${GD.esc(it.label)}</a>`;
     }).join('');
@@ -59,7 +59,7 @@ window.GD = window.GD || {};
     const motion = GD.store.getMotion();
     const sysOff = motion === 'off-system';
     menu.innerHTML = `
-      <a role="menuitem" href="#/mine" style="display:block;padding:12px;border-radius:10px;color:inherit">我的（收藏 / 体验 / 需求）</a>
+      <a role="menuitem" href="#/mine" style="display:block;padding:12px;border-radius:10px;color:inherit">我的（私藏 / 体验 / 需求）</a>
       <button type="button" role="menuitem" data-act="theme">${theme === 'light' ? '切换深色' : '切换亮色'}</button>
       <button type="button" role="menuitem" data-act="about">关于产品</button>
       <button type="button" role="menuitem" data-act="motion" ${sysOff ? 'disabled' : ''}>${sysOff ? '遵循系统减少动态效果' : (motion === 'on' ? '暂停动效' : '恢复动效')}</button>
@@ -100,6 +100,7 @@ window.GD = window.GD || {};
 
   GD.app = {
     content: null,
+    showModal,
     async init() {
       applyChrome();
       const res = await fetch(window.GD_CONFIG.CONTENT_URL);

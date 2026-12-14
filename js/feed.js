@@ -14,7 +14,14 @@ window.GD = window.GD || {};
     return cases[((i % n) + n) % n];
   }
 
+  function feedSubLine(c) {
+    const tag = GD.content.ui.states.caseTag;
+    // B: remove slogan-style subtitle; keep reference label only
+    return tag;
+  }
+
   function renderItem(c, idx) {
+    const saved = GD.store.isFavorite(c.id);
     return `
       <article class="feed-item" data-idx="${idx}" data-id="${GD.esc(c.id)}">
         <div class="feed-item-bg" style="background-image:url('${GD.esc(c.poster)}')" aria-hidden="true"></div>
@@ -24,28 +31,32 @@ window.GD = window.GD || {};
         <div class="feed-meta" data-text="1" style="${state.textOn ? '' : 'opacity:0;pointer-events:none'}">
           <span class="line-tag ${c.line}">${c.line === 'hall' ? 'AI互动影像馆' : 'AI定制影像馆'}</span>
           <h2 class="feed-title">${GD.esc(c.title)}</h2>
-          <p class="feed-sub">${GD.esc(c.subtitle)} · 创意案例 · 画面参考</p>
+          <p class="feed-sub">${GD.esc(feedSubLine(c))}</p>
           <div class="feed-actions-row">
             <a class="btn btn-ghost" href="#${GD.esc(c.route)}">查看案例</a>
             <a class="btn btn-accent" href="#/${c.line === 'hall' ? 'hall' : 'bespoke'}">了解产品</a>
           </div>
         </div>
         <div class="feed-side">
-          <button type="button" class="side-btn fav-btn ${GD.store.isFavorite(c.id) ? 'is-on' : ''}" data-fav="${GD.esc(c.id)}" aria-label="收藏灵感">
-            <span>${GD.store.isFavorite(c.id) ? '★' : '☆'}</span>收藏
+          <button type="button" class="side-btn fav-btn ${saved ? 'is-on' : ''}" data-fav="${GD.esc(c.id)}" aria-label="私藏">
+            <span>${saved ? '★' : '☆'}</span>私藏
           </button>
-          <a class="side-btn" href="#/cooperate?product=${c.line}&source=solutions&direction=${encodeURIComponent(c.scene)}" aria-label="联系报价">
-            <span>✉</span>报价
-          </a>
+          <button type="button" class="side-btn" data-share="${GD.esc(c.id)}" aria-label="转发">
+            <span>↗</span>转发
+          </button>
+          <button type="button" class="side-btn" data-comment="${GD.esc(c.id)}" aria-label="评论">
+            <span>💬</span>评论
+          </button>
           <button type="button" class="side-btn mute-btn" aria-label="声音开关"><span>${state.muted ? '🔇' : '🔊'}</span>声音</button>
         </div>
       </article>`;
   }
 
   function ensureVideos(root) {
-    GD.qsa('.feed-item', root).forEach((item) => {
-      const v = item.querySelector('video');
-      if (v && !v.src && v.dataset.src) v.src = v.dataset.src;
+    GD.qsa('video[data-src]', root).forEach((v) => {
+      if (!v.getAttribute('src')) {
+        v.src = v.dataset.src;
+      }
     });
   }
 
@@ -94,8 +105,86 @@ window.GD = window.GD || {};
   }
 
   function buildLoopList(cases) {
-    // triple the list for seamless looping illusion, then snap-reset near edges
     return [...cases, ...cases, ...cases];
+  }
+
+  function openCommentSheet(caseId) {
+    const c = (GD.content.cases || []).find((x) => x.id === caseId);
+    if (!c) return;
+    const auth = GD.store.getAuth();
+    const comments = GD.store.getComments(caseId);
+    const listHtml = comments.length
+      ? comments.map((cm) => `
+          <div class="comment-item">
+            <strong>${GD.esc(cm.masked)}</strong>
+            <p>${GD.esc(cm.text)}</p>
+            <p class="meta"></p>
+          </div>`).join('')
+      : `<p class="note">还没有评论。登录后可发表。</p>`;
+
+    const bodyHtml = `
+      <p class="lead">${GD.esc(c.title)}</p>
+      ${GD.content.ui.states.commentDemoNote ? `<p class="note">${GD.esc(GD.content.ui.states.commentDemoNote)}</p>` : ''}
+      <div class="comment-list" id="commentList">${listHtml}</div>
+      ${auth ? `
+        <div class="field">
+          <label for="commentInput">写评论</label>
+          <textarea id="commentInput" maxlength="200" placeholder="说点什么"></textarea>
+        </div>
+        <p class="warn" id="commentErr" hidden></p>
+      ` : `
+        <div class="panel mica">
+          <p>${GD.esc(GD.content.ui.states.commentNeedLogin)}</p>
+          <div class="field">
+            <label for="commentPhone">手机号</label>
+            <input id="commentPhone" inputmode="numeric" autocomplete="tel" placeholder="11位手机号" />
+          </div>
+          <p class="warn" id="loginErr" hidden></p>
+        </div>
+      `}
+    `;
+
+    const actions = auth
+      ? `<button type="button" class="btn btn-accent" data-post-comment>发布评论</button>
+         <button type="button" class="btn btn-soft" data-close>关闭</button>`
+      : `<button type="button" class="btn btn-accent" data-login-comment>登录并继续</button>
+         <button type="button" class="btn btn-soft" data-close>关闭</button>`;
+
+    const m = GD.app.showModal({
+      title: '评论',
+      bodyHtml,
+      actions
+    });
+
+    m.root.querySelector('[data-login-comment]')?.addEventListener('click', () => {
+      const phone = m.root.querySelector('#commentPhone')?.value || '';
+      const r = GD.store.loginDemo(phone);
+      const err = m.root.querySelector('#loginErr');
+      if (!r.ok) {
+        if (err) { err.hidden = false; err.textContent = r.msg; }
+        return;
+      }
+      m.close();
+      openCommentSheet(caseId);
+    });
+
+    m.root.querySelector('[data-post-comment]')?.addEventListener('click', () => {
+      const text = m.root.querySelector('#commentInput')?.value || '';
+      const r = GD.store.addComment(caseId, text);
+      const err = m.root.querySelector('#commentErr');
+      if (!r.ok) {
+        if (r.needLogin) {
+          m.close();
+          openCommentSheet(caseId);
+          return;
+        }
+        if (err) { err.hidden = false; err.textContent = r.msg || '无法发布'; }
+        return;
+      }
+      GD.toast('评论已发布');
+      m.close();
+      openCommentSheet(caseId);
+    });
   }
 
   GD.feed = {
@@ -103,7 +192,7 @@ window.GD = window.GD || {};
       state.destroyed = false;
       const cases = content.cases;
       const loop = buildLoopList(cases);
-      const midStart = cases.length; // start in middle copy
+      const midStart = cases.length;
       const seen = GD.store.overlaySeen();
       const show = showOverlay && !seen;
 
@@ -119,7 +208,7 @@ window.GD = window.GD || {};
             <div class="kbd"><span>↑</span><span>↓</span><span>滚轮</span><span>M 静音</span></div>
           </aside>
           <div class="feed-stage-wrap" id="feedStageWrap">
-            <div class="feed-stage" id="feedStage" tabindex="0" aria-label="案例视频流">
+            <div class="feed-stage" id="feedStage" tabindex="0" aria-label="客户案例视频流">
               ${loop.map((c, i) => renderItem(c, i)).join('')}
             </div>
             <div class="entry-overlay ${show ? '' : 'is-hide'}" id="entryOverlay" role="dialog" aria-label="开场介绍">
@@ -142,11 +231,9 @@ window.GD = window.GD || {};
 
       const stage = GD.qs('#feedStage', container);
       const shell = GD.qs('#feedShell', container);
-      const wrap = GD.qs('#feedStageWrap', container);
       state.root = stage;
       ensureVideos(stage);
 
-      // jump to middle copy without animation
       requestAnimationFrame(() => {
         const target = stage.children[midStart];
         if (target) target.scrollIntoView({ block: 'start' });
@@ -156,7 +243,6 @@ window.GD = window.GD || {};
       const onScroll = () => {
         if (state.destroyed) return;
         playVisible(stage);
-        // seamless loop reset
         const n = cases.length;
         const idx = state.index;
         if (idx < n * 0.5) {
@@ -178,16 +264,33 @@ window.GD = window.GD || {};
         });
       });
 
-      shell.addEventListener('click', (e) => {
+      shell.addEventListener('click', async (e) => {
         const fav = e.target.closest('[data-fav]');
         if (fav) {
           const id = fav.getAttribute('data-fav');
           const r = GD.store.toggleFavorite(id);
-          GD.toast(r.added ? (r.persisted ? '已收藏，可在我的中查看' : '已收藏，本次浏览中可在我的中查看') : '已取消收藏');
+          GD.toast(r.added
+            ? (r.persisted ? GD.content.ui.states.savedOk : '已私藏，本次浏览中可在我的中查看')
+            : GD.content.ui.states.unsavedOk);
           GD.qsa(`[data-fav="${id}"]`, shell).forEach((b) => {
             b.classList.toggle('is-on', r.added);
             b.querySelector('span').textContent = r.added ? '★' : '☆';
           });
+          return;
+        }
+        const shareBtn = e.target.closest('[data-share]');
+        if (shareBtn) {
+          const id = shareBtn.getAttribute('data-share');
+          const c = cases.find((x) => x.id === id);
+          const url = location.origin + location.pathname + (c ? '#' + c.route : location.hash);
+          const r = await GD.copyWithFallback(url);
+          if (r.ok) GD.toast(GD.content.ui.states.shareOk);
+          else GD.toast('请复制浏览器地址分享：' + url, 4000);
+          return;
+        }
+        const commentBtn = e.target.closest('[data-comment]');
+        if (commentBtn) {
+          openCommentSheet(commentBtn.getAttribute('data-comment'));
           return;
         }
         if (e.target.closest('.mute-btn')) {
@@ -208,7 +311,6 @@ window.GD = window.GD || {};
       if (show) shell.classList.add('overlay-open');
       const enterBtn = GD.qs('#enterFeedBtn', container);
       if (enterBtn) enterBtn.addEventListener('click', dismissOverlay);
-      // Avoid dismissing overlay during programmatic jump to the middle copy.
       setTimeout(() => { allowOverlayDismiss = true; }, 900);
       let lastScrollTop = stage.scrollTop;
       stage.addEventListener('scroll', () => {
@@ -236,7 +338,6 @@ window.GD = window.GD || {};
       state._onKey = onKey;
       state._onScroll = onScroll;
 
-      // Intersection observer for play
       state.observer = new IntersectionObserver(() => playVisible(stage), { root: stage, threshold: [0.6] });
       GD.qsa('.feed-item', stage).forEach((it) => state.observer.observe(it));
     },

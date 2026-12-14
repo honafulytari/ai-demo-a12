@@ -7,7 +7,9 @@ window.GD = window.GD || {};
     themeDraft: null,
     centerDrafts: { template: null, custom: null },
     requests: {},
-    photos: {}
+    photos: {},
+    comments: null,
+    auth: null
   };
 
   function lsGet(key, fallback) {
@@ -41,6 +43,12 @@ window.GD = window.GD || {};
     } catch {
       return false;
     }
+  }
+
+  function maskPhone(phone) {
+    const s = String(phone || '');
+    if (s.length < 7) return s;
+    return s.slice(0, 3) + '****' + s.slice(-4);
   }
 
   GD.store = {
@@ -94,6 +102,59 @@ window.GD = window.GD || {};
     },
     isFavorite(id) {
       return this.getFavorites().includes(id);
+    },
+    getAuth() {
+      if (mem.auth) return mem.auth;
+      const v = lsGet(C().AUTH_KEY, null);
+      mem.auth = v && v.phone ? v : null;
+      return mem.auth;
+    },
+    isLoggedIn() {
+      return !!this.getAuth()?.phone;
+    },
+    loginDemo(phone) {
+      const cleaned = String(phone || '').replace(/\D/g, '');
+      if (!/^1\d{10}$/.test(cleaned)) {
+        return { ok: false, msg: '请输入11位手机号' };
+      }
+      const auth = { phone: cleaned, masked: maskPhone(cleaned), at: Date.now(), demo: true };
+      mem.auth = auth;
+      lsSet(C().AUTH_KEY, auth);
+      return { ok: true, auth };
+    },
+    logoutDemo() {
+      mem.auth = null;
+      try { localStorage.removeItem(C().AUTH_KEY); } catch {}
+    },
+    getCommentsMap() {
+      if (mem.comments) return mem.comments;
+      const v = lsGet(C().COMMENTS_KEY, {});
+      mem.comments = v && typeof v === 'object' ? v : {};
+      return mem.comments;
+    },
+    getComments(caseId) {
+      const map = this.getCommentsMap();
+      return Array.isArray(map[caseId]) ? map[caseId] : [];
+    },
+    addComment(caseId, text) {
+      const auth = this.getAuth();
+      if (!auth) return { ok: false, needLogin: true };
+      const body = String(text || '').trim();
+      if (!body) return { ok: false, msg: '请输入评论内容' };
+      if (body.length > 200) return { ok: false, msg: '评论请控制在200字以内' };
+      const map = this.getCommentsMap();
+      const list = Array.isArray(map[caseId]) ? map[caseId].slice() : [];
+      list.unshift({
+        id: 'c_' + Date.now(),
+        text: body,
+        masked: auth.masked,
+        at: Date.now(),
+        demo: true
+      });
+      map[caseId] = list.slice(0, 50);
+      mem.comments = map;
+      lsSet(C().COMMENTS_KEY, map);
+      return { ok: true, list: map[caseId] };
     },
     getCaseExp(id) {
       return mem.experiences[id] || null;

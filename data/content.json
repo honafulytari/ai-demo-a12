@@ -40,7 +40,7 @@
       "lineLabel": "互动",
       "route": "/category/brand",
       "title": "展开高光，定格非凡",
-      "subtitle": "我的明星时刻，由我闪耀。",
+      "subtitle": "",
       "path": "AI 影像馆 / 品牌传播",
       "scene": "品牌推广与主题传播",
       "need": "品牌方希望观众体验新品，并愿意分享自己与产品同框的高光画面。",
@@ -104,7 +104,7 @@
       "lineLabel": "互动",
       "route": "/category/event",
       "title": "动漫节 IP 奇幻之旅",
-      "subtitle": "穿越次元，成为故事主角。",
+      "subtitle": "",
       "path": "AI 影像馆 / 活动互动",
       "scene": "活动互动与用户体验",
       "need": "动漫节主办方希望观众能进入角色的世界，留下一段现场互动纪念。",
@@ -188,7 +188,7 @@
       "lineLabel": "互动",
       "route": "/category/team",
       "title": "平凡岗位，不凡的我",
-      "subtitle": "每一份努力，都值得被看见。",
+      "subtitle": "",
       "path": "AI 影像馆 / 员工关怀",
       "scene": "企业文化与员工关怀",
       "need": "企业 HR 或工会希望在员工活动中呈现每个人的具体贡献。",
@@ -277,7 +277,7 @@
       "lineLabel": "互动",
       "route": "/category/campus",
       "title": "我的青春毕业电影",
-      "subtitle": "把青春留在这里。",
+      "subtitle": "",
       "path": "AI 影像馆 / 校园毕业季",
       "scene": "校园与社群纪念",
       "need": "学校希望每位毕业生都有一段带着个人校园记忆的毕业影像。",
@@ -351,7 +351,7 @@
       "lineLabel": "定制",
       "route": "/category/person",
       "title": "一位人物的职业故事",
-      "subtitle": "从一个人的选择，读懂一份职业的价值。",
+      "subtitle": "",
       "path": "AI定制影像馆 / 人物纪实",
       "scene": "人物故事",
       "need": "人物表彰、职业纪念与机构传播。",
@@ -396,7 +396,7 @@
       "lineLabel": "定制",
       "route": "/category/family",
       "title": "一段跨代的家庭记忆",
-      "subtitle": "让家人讲过的故事，成为下一代还能观看的记忆。",
+      "subtitle": "",
       "path": "AI定制影像馆 / 家庭纪念",
       "scene": "家庭或群体记忆",
       "need": "家庭关怀、团聚纪念与家庭留存。",
@@ -441,7 +441,7 @@
       "lineLabel": "定制",
       "route": "/category/enterprise",
       "title": "企业周年记忆影片",
-      "subtitle": "把企业走过的路，讲成今天的人能够理解的故事。",
+      "subtitle": "",
       "path": "AI定制影像馆 / 企业周年",
       "scene": "企业故事",
       "need": "企业周年、内部文化与品牌传播。",
@@ -486,7 +486,7 @@
       "lineLabel": "定制",
       "route": "/category/city",
       "title": "一条街区的城市记忆",
-      "subtitle": "从一条街、一个地方，读懂城市与人的共同记忆。",
+      "subtitle": "",
       "path": "AI定制影像馆 / 城市文旅",
       "scene": "城市与历史",
       "need": "城市文旅、地方文化传播与历史纪念。",
@@ -565,8 +565,11 @@
         "pos": "将品牌理念、产品特色与创意影像结合，让用户成为品牌故事的参与者。",
         "apps": "品牌产品推广、品牌主题活动、城市形象传播、重大主题宣传等",
         "clients": "企业、品牌、城市及相关机构",
-        "cta": "点击查看场景案例：红毯子弹时间——展开高光，定格非凡",
-        "img": "assets/images/editorial-20261029/brand-story-1920.webp"
+        "cta": "查看场景案例",
+        "img": "assets/images/editorial-20261029/brand-story-1920.webp",
+        "video": "assets/videos/brand.mp4",
+        "poster": "assets/images/feed/brand.webp",
+        "caseTitle": "展开高光，定格非凡"
       },
       {
         "id": "event",
@@ -574,8 +577,11 @@
         "pos": "为线下活动和线上主题活动打造趣味影像互动，让参与者在体验中留下专属纪念。",
         "apps": "展会现场互动、发布会/客户答谢会、节庆主题体验、线上线下互动等",
         "clients": "活动主办方、品牌营销部门、展会与会务机构",
-        "cta": "点击查看场景案例：动漫节IP奇幻夜",
-        "img": "assets/images/guangdang/ref-5.png"
+        "cta": "查看场景案例",
+        "img": "assets/images/guangdang/ref-5.png",
+        "video": "assets/videos/event.mp4",
+        "poster": "assets/images/feed/event.webp",
+        "caseTitle": "动漫节 IP 奇幻之旅"
       },
       {
         "id": "team",
@@ -583,8 +589,11 @@
         "pos": "以影像表达企业文化与员工价值，让员工成为企业故事的主角。",
         "apps": "员工关怀与致敬、企业文化活动、员工风采展示、企业周年纪念等",
         "clients": "企业 HR、工会、企业文化部门",
-        "cta": "点击查看场景案例：平凡的岗位，不平凡的我",
-        "img": "assets/images/guangdang/ref-6.png"
+        "cta": "查看场景案例",
+        "img": "assets/images/guangdang/ref-6.png",
+        "video": "assets/videos/team.mp4",
+        "poster": "assets/images/feed/team.webp",
+        "caseTitle": "平凡岗位，不凡的我"
       },
       {
         "id": "campus",
@@ -592,8 +601,11 @@
         "pos": "围绕共同经历与集体记忆打造专属影像，让每一段青春和相聚都值得留存。",
         "apps": "毕业季纪念、校园主题活动、社群文化活动、集体纪念影像等",
         "clients": "学校、教育机构、社群及相关组织",
-        "cta": "点击查看场景案例：毕业季青春电影",
-        "img": "assets/images/guangdang/ref-7.png"
+        "cta": "查看场景案例",
+        "img": "assets/images/guangdang/ref-7.png",
+        "video": "assets/videos/campus.mp4",
+        "poster": "assets/images/feed/campus.webp",
+        "caseTitle": "我的青春毕业电影"
       }
     ],
     "sceneFoot": "案例以创意方案和画面示意呈现。",
@@ -629,7 +641,7 @@
       "note": "可整理与复制需求，尚未发送给团队。"
     },
     "pricingLogic": {
-      "status": "示意 · 会议讨论中未定稿，不发布具体成交价",
+      "status": "产品页不展示报价逻辑 · 请联系我们",
       "base": "基础包：主题策划 + 模板制作 + 约定生成量 + 活动入口部署",
       "unit": "计价颗粒度：场景（不同选项组合形成的一条可生成片子）",
       "addon": "超出基础包约定场景数后，按场景线性叠加",
@@ -681,7 +693,7 @@
           "生日人生回顾",
           "人物风采与成就记录"
         ],
-        "cta": "查看场景案例"
+        "cta": ""
       },
       {
         "id": "family",
@@ -693,7 +705,7 @@
           "母校周年/同学聚会纪念",
           "恋爱/求婚视频"
         ],
-        "cta": "查看场景案例"
+        "cta": ""
       },
       {
         "id": "enterprise",
@@ -705,7 +717,7 @@
           "品牌故事与精神传承",
           "员工与团队故事"
         ],
-        "cta": "查看场景案例"
+        "cta": ""
       },
       {
         "id": "city",
@@ -717,7 +729,7 @@
           "村史与乡村记忆",
           "重大历史事件纪实"
         ],
-        "cta": "查看场景案例"
+        "cta": ""
       }
     ],
     "sceneFoot": "案例以创意方案和画面示意呈现。",
@@ -755,7 +767,7 @@
       "note": "可整理与复制需求，尚未发送给团队。"
     },
     "pricingLogic": {
-      "status": "示意 · 会议讨论中未定稿",
+      "status": "产品页不展示报价逻辑 · 请联系我们",
       "unit": "通常按成片分钟与制作复杂度评估",
       "note": "不发布未确认单价；方案与报价在需求沟通后确认。"
     }
@@ -1308,19 +1320,19 @@
       },
       {
         "id": "cases",
-        "label": "案例",
+        "label": "客户案例",
         "hash": "#/works",
         "kind": "display"
       },
       {
         "id": "experience",
-        "label": "体验",
-        "hash": "#/experience-gate",
+        "label": "互动体验",
+        "hash": "#/experience",
         "kind": "gate"
       },
       {
         "id": "quote",
-        "label": "报价/需求",
+        "label": "联系我们",
         "hash": "#/cooperate",
         "kind": "quote"
       }
@@ -1343,7 +1355,14 @@
       "shareOk": "页面链接已复制，可分享给客户或同事。",
       "caseTag": "创意案例 · 画面参考",
       "staticFrame": "静态构图示意",
-      "publishedEmpty": "正式样片待上架"
+      "publishedEmpty": "正式样片待上架",
+      "savedOk": "已私藏，可在我的中查看",
+      "unsavedOk": "已取消私藏",
+      "commentNeedLogin": "评论前请先用手机号登录",
+      "mineLoginNote": "",
+      "commentDemoNote": "",
+      "experienceListLead": "选一个主题，进入互动体验。",
+      "experienceLocked": "进入互动体验需输入体验码。"
     }
   },
   "designRefs": [
